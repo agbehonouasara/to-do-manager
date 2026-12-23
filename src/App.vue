@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Status, type Task } from './types/task.ts'
+import { Status, type Filter, type Task } from './types/task.ts'
 
 import { ref, watch } from 'vue'
 import TaskForm from './components/TaskForm.vue'
@@ -31,6 +31,8 @@ function loadTasks(): Task[] {
   }
 }
 
+const query = ref('')
+const filter = ref<Filter>('all')
 const tasks = ref<Task[]>(loadTasks())
 const storageError = ref('')
 
@@ -41,14 +43,16 @@ watch(
       localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
       storageError.value = ''
     } catch {
-      storageError.value = "Impossible d'enregister les taches"
+      storageError.value = "Impossible d'enregistrer les tâches"
     }
   },
   { deep: true },
 )
 
 function addTask(title: string) {
-  tasks.value.push({
+  query.value = ''
+  filter.value = 'all'
+  tasks.value.unshift({
     id: crypto.randomUUID(),
     title,
     status: Status.Todo,
@@ -65,19 +69,17 @@ function updateStatus(id: string, status: Status) {
 </script>
 
 <template>
-  <AppHeader />
+  <AppHeader v-model="query" />
   <main>
     <TaskForm @add="addTask" />
     <p v-if="storageError" class="error">{{ storageError }}</p>
-    <TaskList :tasks="tasks" @delete="deleteTask" @update-status="updateStatus" />
+    <TaskList
+      v-model="filter"
+      :query="query"
+      :tasks="tasks"
+      @delete="deleteTask"
+      @update-status="updateStatus"
+    />
   </main>
   <AppFooter />
 </template>
-
-<style scoped>
-.error {
-  width: 100%;
-  margin: 0;
-  color: blue;
-}
-</style>

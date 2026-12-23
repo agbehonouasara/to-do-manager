@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Status, type Task } from '@/types/task'
+import { labels, Status, type Task } from '@/types/task'
 
 defineProps<{ task: Task }>()
 
@@ -17,13 +17,18 @@ function onStatusChange(id: string, event: Event) {
 </script>
 
 <template>
-  <main>
-    <li>
-      <span class="task-title">{{ task.title }}</span>
-      <select :value="task.status" @change="onStatusChange(task.id, $event)">
-        <option v-for="status in statuses" :key="status" :value="status">{{ status }}</option>
-      </select>
-      <button type="button" @click="emit('delete', task.id)">Supprimer</button>
-    </li>
-  </main>
+  <li class="paper" :class="{ done: task.status === Status.Done }">
+    <span class="task-title">{{ task.title }}</span>
+    <select aria-label="Statut" :value="task.status" @change="onStatusChange(task.id, $event)">
+      <option v-for="status in statuses" :key="status" :value="status">{{ labels[status] }}</option>
+    </select>
+    <button
+      type="button"
+      @click="emit('delete', task.id)"
+      aria-label="Supprimer la tâche"
+      title="Supprimer"
+    >
+      ×
+    </button>
+  </li>
 </template>

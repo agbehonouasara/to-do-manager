@@ -7,7 +7,7 @@ const error = ref('')
 
 function addTask() {
   const title = newTitle.value.trim()
- 
+
   if (title === '') {
     error.value = 'Le titre est obligatoire'
     return
@@ -20,15 +20,14 @@ function addTask() {
 
 <template>
   <form @submit.prevent="addTask">
-    <label for="task-title">Nouvel tache</label>
-    <input id="task-title" v-model="newTitle" type="text" placeholder="Que faire ?" />
-    <button type="submit">Ajouter</button>
+    <input
+      id="task-title"
+      v-model="newTitle"
+      type="text"
+      aria-label="Nouvelle tâche"
+      placeholder="Nouvelle tâche…"
+    />
+    <button type="submit">＋ Ajouter</button>
     <p v-if="error" class="error">{{ error }}</p>
   </form>
 </template>
-
-<style scoped>
-.error {
-  color: blue;
-}
-</style>

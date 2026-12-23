@@ -11,3 +11,9 @@ export interface Task {
 }
 
 export type Filter = Status | 'all'
+
+export const labels = {
+  [Status.Todo]: 'À faire',
+  [Status.InProgress]: 'En cours',
+  [Status.Done]: 'Finies',
+}
